@@ -12,6 +12,9 @@
       "dependsOn": ["^build"],
       "outputs": []
     },
+    "test": {
+      "outputs": ["coverage/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

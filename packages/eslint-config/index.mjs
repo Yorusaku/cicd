@@ -23,7 +23,9 @@ export default [
         // .vue 里 <script lang="ts"> 交给 TS parser
         parser: tseslint.parser,
         extraFileExtensions: ['.vue'],
-        sourceType: 'module'
+        sourceType: 'module',
+        // 类型感知：SFC 也要能拿到类型信息
+        projectService: true
       }
     }
   },
@@ -32,11 +34,19 @@ export default [
     files: ['**/*.{ts,vue}'],
     plugins: { 'simple-import-sort': simpleImportSort },
     languageOptions: {
-      globals: { ...globals.browser }
+      globals: { ...globals.browser },
+      parserOptions: {
+        // 类型感知：规则可以读 TS 类型，代价是每个文件都必须归属某个 tsconfig
+        projectService: true
+      }
     },
     rules: {
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+      '@typescript-eslint/await-thenable': 'error',
+      '@typescript-eslint/no-for-in-array': 'error',
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error'
     }
