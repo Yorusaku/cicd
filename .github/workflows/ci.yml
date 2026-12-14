@@ -46,7 +46,20 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: 全量校验
-        run: pnpm verify
+        shell: bash
+        run: |
+          set -o pipefail
+          pnpm verify 2>&1 | tee verify.log
+
+      - name: 记录缓存结果
+        if: always()
+        run: |
+          {
+            echo "### Turbo 缓存"
+            echo '```'
+            grep -E "FULL TURBO|Cached:|Tasks:|Time:" verify.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传构建产物
         if: github.ref == 'refs/heads/main'
