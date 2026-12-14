@@ -1,0 +1,20 @@
+{
+  "caseSensitive": false,
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "coverage/**",
+    ".turbo/**",
+    "pnpm-lock.yaml"
+  ],
+  "words": [
+    "changesets",
+    "commitlint",
+    "cspell",
+    "monorepo",
+    "postcss",
+    "stylelint",
+    "tseslint",
+    "turborepo"
+  ]
+}
